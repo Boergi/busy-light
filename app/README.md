@@ -118,7 +118,7 @@ Benötigte Werkzeuge:
 
 - **macOS**: Xcode Command Line Tools. Das Skript holt das Rust-Target `x86_64-apple-darwin` selbst.
 - **Windows-Installer**: `brew install mingw-w64 makensis` (Debian: `gcc-mingw-w64-x86-64 nsis`). Gebaut wird mit dem Target `x86_64-pc-windows-gnu`, Visual Studio ist nicht nötig. Icon und Versionsinfo landen per `windres` in der `.exe`.
-- **Linux im Container**: podman oder docker. Gebaut wird in `rust:1-bookworm` (Debian 12), das Paket läuft also auf Debian 12+ und Ubuntu 22.04+. amd64 läuft auf Apple Silicon emuliert und braucht ein paar Minuten länger.
+- **Linux im Container**: podman oder docker. Gebaut wird in `rust:1-bookworm` (Debian 12), das Paket läuft also auf Debian 12+ und Ubuntu 22.04+. Auf Apple Silicon wird amd64 im Container cross-kompiliert, nicht emuliert.
 
 ### Installieren
 

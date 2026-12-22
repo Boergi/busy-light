@@ -29,7 +29,7 @@ mv "$WORK/busylight-res.o" "$RES"
 
 # Ressourcen-Objekt mit dazulinken. CARGO_ENCODED_RUSTFLAGS (Trenner 0x1f),
 # weil der Pfad Leerzeichen enthalten darf; gilt dank --target nur für die App, nicht für build.rs.
-export CARGO_ENCODED_RUSTFLAGS="-C"$'\x1f'"link-arg=$RES"
+CARGO_ENCODED_RUSTFLAGS+="${SEP}-C${SEP}link-arg=$RES"
 export CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER="${CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER:-x86_64-w64-mingw32-gcc}"
 
 cd "$APP_DIR"

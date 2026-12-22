@@ -19,4 +19,9 @@ if [ -f "$HOME/.cargo/env" ]; then
     source "$HOME/.cargo/env"
 fi
 
+# Quellpfade in der Binary neutralisieren, sonst steht der Benutzername in Panic-Meldungen.
+# Trenner 0x1f, weil Pfade Leerzeichen enthalten dürfen. Bei mehreren Treffern gilt der letzte.
+SEP=$'\x1f'
+export CARGO_ENCODED_RUSTFLAGS="--remap-path-prefix=$HOME=/home${SEP}--remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo${SEP}--remap-path-prefix=$APP_DIR=/busylight"
+
 mkdir -p "$DIST_DIR" "$BUILD_DIR"
