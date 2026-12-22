@@ -3,6 +3,7 @@ name = "busylight"
 version = "0.1.0"
 edition = "2021"
 description = "Tray-App für das USB Busy Light (RP2040-Zero + WS2812)"
+license = "MIT"
 publish = false
 
 [dependencies]

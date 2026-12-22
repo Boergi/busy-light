@@ -7,3 +7,9 @@ USB-Leuchte, die rot wird, sobald ein Programm das Mikrofon benutzt.
 - [`PROTOCOL.md`](PROTOCOL.md): serielles Protokoll zwischen App und Firmware
 
 Das Gehäuse zum Drucken liegt in einem eigenen Repo.
+
+## Lizenz
+
+Der Code in diesem Repo steht unter der [MIT-Lizenz](LICENSE).
+
+Die fertigen Firmware-Dateien in `app/firmware/` enthalten außerdem Bibliotheken Dritter mit eigenen Lizenzen, darunter die Arduino-Cores für RP2040 und ESP32 und Adafruit NeoPixel (LGPL). Mit `app/scripts/bundle-firmware.sh` lassen sie sich aus den Quellen neu bauen.
