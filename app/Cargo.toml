@@ -1,0 +1,28 @@
+[package]
+name = "busylight"
+version = "0.1.0"
+edition = "2021"
+description = "Tray-App für das USB Busy Light (RP2040-Zero + WS2812)"
+publish = false
+
+[dependencies]
+tao = "0.38"
+tray-icon = "0.28"
+global-hotkey = "0.11"
+serialport = "4.7"
+espflash = { version = "4.7", default-features = false, features = ["serialport"] }
+rfd = "0.15"
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+directories = "5"
+auto-launch = "0.5"
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.52"
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_StationsAndDesktops"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
